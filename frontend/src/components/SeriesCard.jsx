@@ -7,14 +7,16 @@ function SeriesCard({ id, title, excerpt, photos }) {
   return (
     <Link to={`/series/${id}`} className="series-card">
       <h2 className="series-card__title">{title}</h2>
-      <div className="series-card__image">
-        {coverUrl ? (
-          <img src={coverUrl} alt={title} />
-        ) : (
-          <span className="series-card__placeholder">Couverture série {id}</span>
-        )}
+      <div className="series-card__content">
+        <div className="series-card__image">
+          {coverUrl ? (
+            <img src={coverUrl} alt={title} />
+          ) : (
+            <span className="series-card__placeholder">Couverture série {id}</span>
+          )}
+        </div>
+        <p className="series-card__excerpt">{excerpt}</p>
       </div>
-      <p className="series-card__excerpt">{excerpt}</p>
     </Link>
   )
 }
